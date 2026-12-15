@@ -1074,7 +1074,141 @@
     });
   }
 
+  let activeBaReport = null;
+  let activeBaTab = "all";
+
+  function renderBaBoard() {
+    const board = $("#baReviewBoard");
+    const toggleBtn = $("#btnToggleBaBoard");
+    if (!activeBaReport) {
+      board.hidden = true;
+      toggleBtn.hidden = true;
+      return;
+    }
+
+    const r = activeBaReport;
+    $("#baMetaText").textContent = `승인요청 #${r.requestId} · 이벤트 #${r.eventId} · ${r.countryLabel} · ${r.eventName}`;
+    $("#baBoardSummary").textContent = r.summary;
+    $("#baImgCount").textContent = String(r.imageDiffs.length);
+    $("#baTxtCount").textContent = String(r.textDiffs.length);
+
+    $("#baImageDiffGrid").innerHTML = r.imageDiffs
+      .map(
+        (d, idx) => `<article class="pc-ba-img-card">
+          <div class="pc-ba-img-card-head">
+            <div class="pc-ba-img-slot">${idx + 1}. ${escHtml(d.slot)}</div>
+            <span class="pc-ba-reject-tag">${escHtml(d.badge)}</span>
+          </div>
+          <div class="pc-ba-img-desc">
+            <div><strong>반려 사유:</strong> ${escHtml(d.reason)}</div>
+            <div><strong>교정 내역:</strong> ${escHtml(d.change)}</div>
+          </div>
+          <div class="pc-ba-pair">
+            <div class="pc-ba-frame is-before">
+              <div class="pc-ba-frame-bar"><span>BEFORE · 반려 원본</span><span>확대</span></div>
+              <button type="button" class="pc-ba-frame-img-btn" data-ba-zoom-title="${escHtml(d.slot)} (BEFORE · 반려 원본)" data-ba-zoom-src="${escHtml(d.beforeUrl)}">
+                <img src="${escHtml(d.beforeUrl)}" alt="${escHtml(d.slot)} Before" />
+              </button>
+            </div>
+            <div class="pc-ba-frame is-after">
+              <div class="pc-ba-frame-bar"><span>AFTER · 수정 완료</span><span>확대</span></div>
+              <button type="button" class="pc-ba-frame-img-btn" data-ba-zoom-title="${escHtml(d.slot)} (AFTER · 수정 완료)" data-ba-zoom-src="${escHtml(d.afterUrl)}">
+                <img src="${escHtml(d.afterUrl)}" alt="${escHtml(d.slot)} After" />
+              </button>
+            </div>
+          </div>
+          <div class="pc-ba-img-foot">
+            ${d.note ? `<div class="pc-ba-note">${escHtml(d.note)}</div>` : `<span></span>`}
+            ${
+              d.fullAfterUrl && d.fullAfterUrl !== d.afterUrl
+                ? `<button type="button" class="ant-btn ant-btn-sm ant-btn-default" data-ba-zoom-title="${escHtml(d.slot)} · 전체 수정본 (1080×5000)" data-ba-zoom-src="${escHtml(d.fullAfterUrl)}">전체 상세2 이미지 보기</button>`
+                : ""
+            }
+          </div>
+        </article>`
+      )
+      .join("");
+
+    $("#baTextDiffBody").innerHTML = r.textDiffs
+      .map(
+        (t) => `<tr>
+          <td>
+            <div class="pc-ba-area-name">${escHtml(t.area)}</div>
+            <span class="pc-ba-reject-tag">${escHtml(t.badge)}</span>
+            <div class="pc-ba-area-reason">${escHtml(t.reason)}</div>
+          </td>
+          <td class="pc-ba-cell-before">${t.beforeHtml}</td>
+          <td class="pc-ba-cell-after">${t.afterHtml}</td>
+        </tr>`
+      )
+      .join("");
+
+    updateBaFilterView();
+    board.hidden = false;
+    toggleBtn.hidden = false;
+    toggleBtn.textContent = "Before/After 비교 접기";
+  }
+
+  function updateBaFilterView() {
+    $$("#baFilterTabs .pc-ba-tab").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.baTab === activeBaTab);
+    });
+    $("#baImagesSection").hidden = activeBaTab === "texts";
+    $("#baTextsSection").hidden = activeBaTab === "images";
+  }
+
+  async function loadMock663842Preset() {
+    const p = JSON.parse(JSON.stringify(DATA.mock_663842));
+    const assets = p.assetUrls;
+    const report = p.baReport;
+    delete p.assetUrls;
+    delete p.baReport;
+
+    Object.assign(state, {
+      ...p,
+      hasAttemptedSubmit: false,
+      reorderMode: false,
+      options: p.options.map((o) => ({ id: "opt_" + Math.random().toString(36).slice(2, 8), ...o })),
+      images: { thumbnail: null, card: null, details: [] }
+    });
+    activeBaReport = report;
+    activeBaTab = "all";
+    syncFormFromState();
+    renderBaBoard();
+
+    // Expand 시술 설명 accordion so reviewer can inspect sanitized English description right inside the form
+    const descItem = document.querySelector('[data-collapse="desc"]');
+    if (descItem && !descItem.classList.contains("is-open")) {
+      descItem.classList.add("is-open");
+      descItem.querySelector(".ant-collapse-header").setAttribute("aria-expanded", "true");
+      descItem.querySelector(".ant-collapse-content").hidden = false;
+    }
+
+    showToast("#663842 반려 수정본(이미지 5장 + B/A 비교)을 불러오는 중...");
+    try {
+      const [thumb, card, ...details] = await Promise.all([
+        loadAssetImage(assets.thumbnail.url, assets.thumbnail.name),
+        loadAssetImage(assets.card.url, assets.card.name),
+        ...assets.details.map((d) => loadAssetImage(d.url, d.name))
+      ]);
+      state.images = { thumbnail: thumb, card, details };
+      renderAllImages();
+      const issues = refreshLiveValidation();
+      const totalErr =
+        issues.all.filter((i) => i.severity === "error").length +
+        issues.thumb.filter((i) => i.severity === "error").length +
+        issues.card.filter((i) => i.severity === "error").length +
+        issues.detail.filter((i) => i.severity === "error").length;
+      $("#baStatusPill").textContent = totalErr === 0 ? "반려 8건 → 사전검수 0건 통과" : `검수 잔여 이슈 ${totalErr}건`;
+      showToast("#663842 반려 수정 모의테스트(Before/After + 수정 이미지 5장) 로드 완료");
+    } catch (err) {
+      showToast(err.message || "모의테스트 이미지 로드 중 오류가 발생했습니다.");
+    }
+  }
+
   async function loadEvent01Preset() {
+    activeBaReport = null;
+    renderBaBoard();
     const p = JSON.parse(JSON.stringify(DATA.event01_2nd_b));
     const assets = p.assetUrls;
     delete p.assetUrls;
@@ -1102,6 +1236,8 @@
   }
 
   function loadSampleData() {
+    activeBaReport = null;
+    renderBaBoard();
     const s = JSON.parse(JSON.stringify(DATA.sampleEvent));
     Object.assign(state, {
       ...s,
@@ -1144,6 +1280,8 @@
   }
 
   function resetForm() {
+    activeBaReport = null;
+    renderBaBoard();
     Object.assign(state, {
       targetCountry: "ko",
       linkedEvent: "",
@@ -1250,9 +1388,36 @@
     });
 
     // Header actions
+    $("#btnLoadMock663842").addEventListener("click", loadMock663842Preset);
     $("#btnLoadEvent01").addEventListener("click", loadEvent01Preset);
     $("#btnLoadSample").addEventListener("click", loadSampleData);
     $("#btnResetForm").addEventListener("click", resetForm);
+
+    // Before/After board interactions
+    $("#btnToggleBaBoard").addEventListener("click", () => {
+      const board = $("#baReviewBoard");
+      board.hidden = !board.hidden;
+      $("#btnToggleBaBoard").textContent = board.hidden ? "Before/After 비교 보기" : "Before/After 비교 접기";
+      if (!board.hidden) board.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#btnCloseBaBoard").addEventListener("click", () => {
+      $("#baReviewBoard").hidden = true;
+      $("#btnToggleBaBoard").textContent = "Before/After 비교 보기";
+    });
+    $("#btnJumpToForm").addEventListener("click", () => {
+      $("#eventForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#baFilterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ba-tab]");
+      if (!btn) return;
+      activeBaTab = btn.dataset.baTab;
+      updateBaFilterView();
+    });
+    $("#baReviewBoard").addEventListener("click", (e) => {
+      const z = e.target.closest("[data-ba-zoom-src]");
+      if (!z) return;
+      openLightbox(z.dataset.baZoomTitle || "이미지 확대", z.dataset.baZoomSrc);
+    });
     $("#btnOpenGuide").addEventListener("click", () => ($("#guideModal").hidden = false));
     $("#btnOptionAttrGuide").addEventListener("click", () => ($("#guideModal").hidden = false));
     $("#btnBookingInfo").addEventListener("click", () =>
@@ -1742,5 +1907,7 @@
   const urlPreset = new URLSearchParams(window.location.search).get("preset");
   if (urlPreset === "event01-2nd-b") {
     loadEvent01Preset();
+  } else if (urlPreset === "mock-663842") {
+    loadMock663842Preset();
   }
 })();

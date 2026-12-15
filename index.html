@@ -26,6 +26,7 @@
       <span class="pc-sandbox-pill" title="실제 서버로 전송되지 않는 로컬 연습용 샌드박스입니다.">연습용 샌드박스</span>
     </div>
     <div class="pc-header-right">
+      <button type="button" class="pc-header-link" id="btnLoadMock663842" style="color:#0f766e;font-weight:700;">#663842 반려수정 B/A</button>
       <button type="button" class="pc-header-link" id="btnLoadEvent01" style="color:var(--primary);font-weight:600;">#01 2주년 B 등록본</button>
       <button type="button" class="pc-header-link" id="btnLoadSample">샘플 채우기</button>
       <button type="button" class="pc-header-link" id="btnResetForm">초기화</button>
@@ -127,6 +128,7 @@
             <h1 class="pc-page-title">이벤트 등록</h1>
           </div>
           <div class="pc-page-actions">
+            <button type="button" class="ant-btn ant-btn-default" id="btnToggleBaBoard" hidden>Before/After 비교 접기</button>
             <button type="button" class="ant-btn ant-btn-default" id="btnDraftList" style="display:none;">
               임시저장 불러오기 (<span id="draftCount">0</span>)
             </button>
@@ -138,6 +140,57 @@
 
       <!-- Draft Banner (appears when drafts exist in localStorage) -->
       <div class="pc-content-wrap">
+        <!-- Manager Before/After Review Board (visible when mock rejection preset is loaded) -->
+        <section class="pc-ba-board" id="baReviewBoard" hidden>
+          <div class="pc-ba-board-head">
+            <div class="pc-ba-board-title-wrap">
+              <div class="pc-ba-kicker">
+                <span class="pc-ba-status-pill" id="baStatusPill">반려 8건 → 사전검수 0건 통과</span>
+                <span class="pc-ba-meta-text" id="baMetaText">승인요청 #663842 · 이벤트 #152243 · 그 외 국가 (영어)</span>
+              </div>
+              <h2 class="pc-ba-board-title" id="baBoardTitle">반려 수정 모의테스트 Before / After 비교 리포트</h2>
+              <p class="pc-ba-board-summary" id="baBoardSummary"></p>
+            </div>
+            <div class="pc-ba-board-actions">
+              <button type="button" class="ant-btn ant-btn-default ant-btn-sm" id="btnJumpToForm">아래 등록 폼으로 이동</button>
+              <button type="button" class="ant-btn ant-btn-default ant-btn-sm" id="btnCloseBaBoard">비교 패널 접기</button>
+            </div>
+          </div>
+
+          <div class="pc-ba-tabs" id="baFilterTabs">
+            <button type="button" class="pc-ba-tab is-active" data-ba-tab="all">전체 한눈에 보기</button>
+            <button type="button" class="pc-ba-tab" data-ba-tab="images">이미지 Before / After (<span id="baImgCount">0</span>)</button>
+            <button type="button" class="pc-ba-tab" data-ba-tab="texts">텍스트 Before / After (<span id="baTxtCount">0</span>)</button>
+          </div>
+
+          <div class="pc-ba-section" id="baImagesSection">
+            <div class="pc-ba-section-head">
+              <h3>이미지 수정 Before / After</h3>
+              <span>각 이미지를 클릭하면 원본 해상도로 확대 확인할 수 있습니다.</span>
+            </div>
+            <div class="pc-ba-img-grid" id="baImageDiffGrid"></div>
+          </div>
+
+          <div class="pc-ba-section" id="baTextsSection">
+            <div class="pc-ba-section-head">
+              <h3>텍스트 수정 Before / After</h3>
+              <span>빨간색 표시는 반려·위반 원문, 초록색 표시는 교정 반영본입니다.</span>
+            </div>
+            <div class="pc-ba-table-wrap">
+              <table class="pc-ba-table">
+                <thead>
+                  <tr>
+                    <th style="width:22%;">항목 / 반려 사유</th>
+                    <th style="width:39%;">BEFORE (반려 원문)</th>
+                    <th style="width:39%;">AFTER (수정 반영본)</th>
+                  </tr>
+                </thead>
+                <tbody id="baTextDiffBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <div class="pc-draft-banner" id="draftBanner" style="display:none;">
           <span>임시 저장된 이벤트 <strong id="draftBannerCount">0</strong>건을 불러오시겠어요?</span>
           <button type="button" class="ant-btn ant-btn-sm ant-btn-default" id="btnOpenDraftModal">불러오기</button>

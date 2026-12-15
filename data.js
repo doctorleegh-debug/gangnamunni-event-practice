@@ -225,5 +225,193 @@ window.PRACTICE_DATA = {
         { url: "./assets/event01-2nd-b/event01_2ND_part3of3_1080x4040.png", name: "event01_2ND_part3of3_1080x4040.png" }
       ]
     }
+  },
+
+  // #663842 (이벤트 #152243 · 영어 ONDA Lifting) 반려 수정 모의테스트 프리셋
+  mock_663842: {
+    targetCountry: "en",
+    linkedEvent: "",
+    treatments: ["온다리프팅"],
+    title: "Beauty Blossom ONDA Lifting Special Price - at Hongdae",
+    startDate: "2026-04-16",
+    endDateType: "none",
+    endDate: "",
+    gender: "all",
+    freeTags: ["hongdae", "hapjeong", "Sinchon", "mapo", "gongdeok"],
+    vat: "included",
+    anesthesia: "none",
+    aftercare: "none",
+    options: [
+      {
+        name: "(Special) Face ONDA 60kJ - Double Chin & Lower Cheek Contouring (60kJ)",
+        originalPrice: "1035300",
+        salePrice: "528000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "60kJ", count: "1회" }]
+      },
+      {
+        name: "(Special) Face ONDA 80kJ - Facial Fat & Skin Firming Care (80kJ)",
+        originalPrice: "1358800",
+        salePrice: "693000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "80kJ", count: "1회" }]
+      },
+      {
+        name: "(Special) Premium Face ONDA 100kJ - Jawline & Skin Tightening (100kJ)",
+        originalPrice: "1660800",
+        salePrice: "847000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "100kJ", count: "1회" }]
+      },
+      {
+        name: "Body ONDA 100kJ - Targeted Body Contouring for Stubborn Fat (100kJ)",
+        originalPrice: "1358800",
+        salePrice: "693000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "100kJ", count: "1회" }]
+      },
+      {
+        name: "Custom Body ONDA 200kJ - 3D Skin Analysis + Fat & Firming Care (200kJ)",
+        originalPrice: "2523500",
+        salePrice: "1287000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "200kJ", count: "1회" }]
+      },
+      {
+        name: "Premium Body ONDA 300kJ - 3D Skin Analysis + Body Contouring & Firming (300kJ)",
+        originalPrice: "3429400",
+        salePrice: "1749000",
+        firstVisit: false,
+        procedures: [{ treatment: "온다리프팅", brand: "ONDA", volume: "300kJ", count: "1회" }]
+      }
+    ],
+    desc: "ONDA CUSTOM LIFTING\n\nPersonalized Lifting for a Slimmer-Looking, Firmer Facial Contour\n\nFrom localized facial fat to loss of skin firmness, ONDA Lifting offers a personalized approach to facial contouring and skin tightening.\n\nStart with a one-on-one consultation that considers your facial structure, fat distribution, and skin elasticity.\n\nCOOLWAVES - Microwave Technology\n\nUses 2.45GHz microwave energy to deliver controlled heat to targeted tissue layers, helping address localized fat and skin laxity.\n\nDesigned to support facial contouring and improve the appearance of skin firmness.\n\nDEEP HANDPIECE - Targeted Fat Care\n\nTargets deeper tissue layers in areas such as the double chin and lower cheeks.\n\nDesigned to help address localized fat deposits and improve the appearance of uneven or less-defined facial contours.\n\nSHALLOW HANDPIECE - Skin Firming & Tightening\n\nDelivers controlled thermal energy to support collagen remodeling and help improve the appearance of skin laxity.\n\nFocuses on skin firmness and tightening for smoother-looking facial contours.\n\nCOOLING SYSTEM - Enhanced Treatment Comfort\n\nThe integrated contact cooling system helps protect the skin surface during treatment.\n\nDesigned to help manage heat sensation and improve patient comfort throughout the procedure.\n\nACCURATE ENERGY DELIVERY - Personalized kJ Distribution\n\nWe provide the specified amount of energy (kJ) according to your selected treatment option.",
+    recommends: [
+      "Those concerned about skin laxity and sagging",
+      "Those seeking simultaneous fat reduction and skin tightening",
+      "Those wanting a natural-looking lifting and contouring effect",
+      "Those looking for minimal downtime and a quick return to daily activities"
+    ],
+    totalMinutes: "",
+    processes: ["", "", ""],
+    downtimeDays: "",
+    sideEffects: "Treatment results and possible side effects may vary from person to person. Please take note.",
+    assetUrls: {
+      thumbnail: { url: "./assets/mock-663842/thumb_after.png", name: "663842_thumb_fixed_1080x1080.png" },
+      card: { url: "./assets/mock-663842/card_after.png", name: "663842_card_fixed_1080x470.png" },
+      details: [
+        { url: "./assets/mock-663842/detail_1.png", name: "663842_detail_01_1080x5000.png" },
+        { url: "./assets/mock-663842/detail_2_after.png", name: "663842_detail_02_fixed_1080x5000.png" },
+        { url: "./assets/mock-663842/detail_3.png", name: "663842_detail_03_1080x5000.png" }
+      ]
+    },
+    baReport: {
+      requestId: "663842",
+      eventId: "152243",
+      countryLabel: "그 외 국가 (영어)",
+      eventName: "Beauty Blossom ONDA Lifting",
+      summary: "반려 요청 #663842의 실제 검수 반려 사유 8건(이미지 4건 + 텍스트 4건)을 원본 디자인 일관성을 유지한 채 교정하고, 아래 파트너센터 동일 등록 UI에 즉시 업로드 가능한 상태로 반영한 모의테스트 결과입니다.",
+      imageDiffs: [
+        {
+          id: "img-thumb",
+          slot: "대표 이미지 (1080 × 1080px)",
+          badge: "AI 반려 · 의료법 제27조/56조",
+          reason: "종료일 없는 이벤트에 'Flash Sale' 표기 (한정 기준 없는 마감 강조)",
+          change: "'Flash Sale' → 'Special Price' (나노바나나 생성 후 해당 영역만 원본 무손실 패치 합성)",
+          beforeUrl: "./assets/mock-663842/thumb_before.png",
+          afterUrl: "./assets/mock-663842/thumb_after.png",
+          fullAfterUrl: "./assets/mock-663842/thumb_after.png",
+          aspect: "1 / 1"
+        },
+        {
+          id: "img-card",
+          slot: "카드 이미지 (1080 × 470px)",
+          badge: "AI 반려 · 타임세일 형식 표기",
+          reason: "카드이미지 내 'Flash Sale' 타임세일 표현 사용",
+          change: "'Flash Sale' → 'Special Price' (나노바나나 타이포 추출 + 1080×470 원본 수평 그라데이션 무손실 합성)",
+          beforeUrl: "./assets/mock-663842/card_before.png",
+          afterUrl: "./assets/mock-663842/card_after.png",
+          fullAfterUrl: "./assets/mock-663842/card_after.png",
+          aspect: "1080 / 470"
+        },
+        {
+          id: "img-detail2-after",
+          slot: "상세 이미지 2번 · 전후 경과 기간 (확대)",
+          badge: "수동 반려 · After 기간 누락",
+          reason: "상세이미지 2번 조직 비교 하단 'After' 뒤에 경과 기간 미표기",
+          change: "'After' → 'After (4 Weeks)' (SVG 벡터 합성 · 배경/조직 사진 100% 보존)",
+          note: "[가정] 모의테스트용 '4 Weeks' 적용. 실제 파트너센터 업로드 전 임상 원자료 기준 경과 기간 확인 필요",
+          beforeUrl: "./assets/mock-663842/crop_detail2_after_before.png",
+          afterUrl: "./assets/mock-663842/crop_detail2_after_after.png",
+          fullAfterUrl: "./assets/mock-663842/detail_2_after.png",
+          aspect: "auto"
+        },
+        {
+          id: "img-detail2-dup",
+          slot: "상세 이미지 2번 · 추천 대상 중복 해소 (확대)",
+          badge: "AI 반려 · 문구 중복",
+          reason: "추천 대상 1·2번 항목 'Those Seeking Simultaneous Fat Reduction & Skin Firmness' 연속 중복",
+          change: "2번 항목 → 'Those Wanting Non-Surgical Contouring / with Minimal Downtime' (SVG 벡터 합성)",
+          beforeUrl: "./assets/mock-663842/crop_detail2_dup_before.png",
+          afterUrl: "./assets/mock-663842/crop_detail2_dup_after.png",
+          fullAfterUrl: "./assets/mock-663842/detail_2_after.png",
+          aspect: "auto"
+        }
+      ],
+      textDiffs: [
+        {
+          area: "이벤트 제목",
+          badge: "AI 반려 2건",
+          reason: "'Flash Sale' 마감 강조 표현 + 허용 외 긴 대시('—') 사용",
+          beforeHtml: 'Beauty Blossom ONDA Lifting <mark class="ba-del">Flash Sale</mark> <mark class="ba-del">—</mark> at Hongdae',
+          afterHtml: 'Beauty Blossom ONDA Lifting <mark class="ba-add">Special Price</mark> <mark class="ba-add">-</mark> at Hongdae'
+        },
+        {
+          area: "옵션명 1 ~ 3 (Face ONDA)",
+          badge: "AI 반려 + 예방 교정",
+          reason: "허용 외 기호 en-dash('–') 및 대괄호('[ ]') 제거, 보장 오인 소지('Guaranteed') 완화",
+          beforeHtml:
+            '<div>1) <mark class="ba-del">[SPECIAL]</mark> Face ONDA 60kJ <mark class="ba-del">–</mark> Double Chin &amp; Lower Cheek Contouring (60kJ <mark class="ba-del">Guaranteed</mark>)</div>' +
+            '<div>2) <mark class="ba-del">[SPECIAL]</mark> Face ONDA 80kJ <mark class="ba-del">–</mark> Facial Fat &amp; Skin Firming Care (80kJ <mark class="ba-del">Guaranteed</mark>)</div>' +
+            '<div>3) <mark class="ba-del">[SPECIAL]</mark> Premium Face ONDA 100kJ <mark class="ba-del">–</mark> Jawline &amp; Skin Tightening (100kJ <mark class="ba-del">Guaranteed</mark>)</div>',
+          afterHtml:
+            '<div>1) <mark class="ba-add">(Special)</mark> Face ONDA 60kJ <mark class="ba-add">-</mark> Double Chin &amp; Lower Cheek Contouring <mark class="ba-add">(60kJ)</mark></div>' +
+            '<div>2) <mark class="ba-add">(Special)</mark> Face ONDA 80kJ <mark class="ba-add">-</mark> Facial Fat &amp; Skin Firming Care <mark class="ba-add">(80kJ)</mark></div>' +
+            '<div>3) <mark class="ba-add">(Special)</mark> Premium Face ONDA 100kJ <mark class="ba-add">-</mark> Jawline &amp; Skin Tightening <mark class="ba-add">(100kJ)</mark></div>'
+        },
+        {
+          area: "옵션명 4 ~ 6 (Body ONDA)",
+          badge: "AI 반려 + 예방 교정",
+          reason: "허용 외 기호 en-dash('–') → 하이픈('-') 변경 및 보장 오인 소지('Guaranteed') 완화",
+          beforeHtml:
+            '<div>4) Body ONDA 100kJ <mark class="ba-del">–</mark> Targeted Body Contouring for Stubborn Fat (100kJ <mark class="ba-del">Guaranteed</mark>)</div>' +
+            '<div>5) Custom Body ONDA 200kJ <mark class="ba-del">–</mark> 3D Skin Analysis + Fat &amp; Firming Care (200kJ <mark class="ba-del">Guaranteed</mark>)</div>' +
+            '<div>6) Premium Body ONDA 300kJ <mark class="ba-del">–</mark> 3D Skin Analysis + Body Contouring &amp; Firming (300kJ <mark class="ba-del">Guaranteed</mark>)</div>',
+          afterHtml:
+            '<div>4) Body ONDA 100kJ <mark class="ba-add">-</mark> Targeted Body Contouring for Stubborn Fat <mark class="ba-add">(100kJ)</mark></div>' +
+            '<div>5) Custom Body ONDA 200kJ <mark class="ba-add">-</mark> 3D Skin Analysis + Fat &amp; Firming Care <mark class="ba-add">(200kJ)</mark></div>' +
+            '<div>6) Premium Body ONDA 300kJ <mark class="ba-add">-</mark> 3D Skin Analysis + Body Contouring &amp; Firming <mark class="ba-add">(300kJ)</mark></div>'
+        },
+        {
+          area: "시술 설명",
+          badge: "AI 반려 1건",
+          reason: "허용 외 특수기호 '™', 소제목 파이프('|' 5곳), '1:1'의 콜론(':') 사용",
+          beforeHtml:
+            '<div>Start with a <mark class="ba-del">1:1</mark> consultation...</div>' +
+            '<div>COOLWAVES<mark class="ba-del">™</mark> <mark class="ba-del">|</mark> Microwave Technology</div>' +
+            '<div>DEEP HANDPIECE <mark class="ba-del">|</mark> Targeted Fat Care</div>' +
+            '<div>SHALLOW HANDPIECE <mark class="ba-del">|</mark> Skin Firming &amp; Tightening</div>' +
+            '<div>COOLING SYSTEM <mark class="ba-del">|</mark> Enhanced Treatment Comfort</div>' +
+            '<div>ACCURATE ENERGY DELIVERY <mark class="ba-del">|</mark> Personalized kJ Distribution</div>',
+          afterHtml:
+            '<div>Start with a <mark class="ba-add">one-on-one</mark> consultation...</div>' +
+            '<div><mark class="ba-add">COOLWAVES -</mark> Microwave Technology</div>' +
+            '<div>DEEP HANDPIECE <mark class="ba-add">-</mark> Targeted Fat Care</div>' +
+            '<div>SHALLOW HANDPIECE <mark class="ba-add">-</mark> Skin Firming &amp; Tightening</div>' +
+            '<div>COOLING SYSTEM <mark class="ba-add">-</mark> Enhanced Treatment Comfort</div>' +
+            '<div>ACCURATE ENERGY DELIVERY <mark class="ba-add">-</mark> Personalized kJ Distribution</div>'
+        }
+      ]
+    }
   }
 };
