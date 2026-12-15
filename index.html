@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강남언니 파트너센터 · 이벤트 등록 연습 샌드박스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Header (57px exact match) -->
+  <header class="pc-header">
+    <div class="pc-header-left">
+      <button type="button" class="pc-icon-btn" id="btnToggleSider" aria-label="메뉴 토글">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="#top" class="pc-logo" id="logoLink">
+        <span class="pc-logo-mark" aria-hidden="true">U</span>
+        <span class="pc-logo-text">강남언니 파트너센터</span>
+      </a>
+      <span class="pc-sandbox-pill" title="실제 서버로 전송되지 않는 로컬 연습용 샌드박스입니다.">연습용 샌드박스</span>
+    </div>
+    <div class="pc-header-right">
+      <button type="button" class="pc-header-link" id="btnLoadSample">샘플 채우기</button>
+      <button type="button" class="pc-header-link" id="btnResetForm">초기화</button>
+      <button type="button" class="pc-header-link" id="btnOpenGuide">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span>이용가이드</span>
+      </button>
+      <button type="button" class="pc-user-btn" id="btnUserBadge">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>뷰티블라썸의원 님</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="pc-shell" id="top">
+    <!-- Left Sidebar (220px exact match) -->
+    <aside class="pc-sider" id="pcSider">
+      <div class="pc-sider-status">
+        <div class="pc-point-row">
+          <span class="pc-point-icon">P</span>
+          <span class="pc-point-amount">연습 모드</span>
+        </div>
+        <div class="pc-sider-notice">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          <span>실제 업로드 전 검증용</span>
+        </div>
+        <button type="button" class="pc-sider-util-btn" id="btnSidebarInspect">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>실시간 검수 이슈</span>
+          <span class="pc-badge-pill" id="liveIssueBadge">0</span>
+        </button>
+        <button type="button" class="pc-sider-util-btn" id="btnSidebarPreview">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span>앱 화면 미리보기</span>
+        </button>
+      </div>
+
+      <nav class="pc-menu" aria-label="파트너센터 메뉴">
+        <a href="#top" class="pc-menu-item">홈</a>
+        <div class="pc-menu-group">
+          <button type="button" class="pc-menu-item pc-menu-has-sub"><span>병원 관리</span><span class="pc-chevron"></span></button>
+        </div>
+        <a href="#top" class="pc-menu-item">병원포인트</a>
+        <div class="pc-menu-group is-open">
+          <button type="button" class="pc-menu-item pc-menu-has-sub is-active-parent" id="btnEventMenuToggle">
+            <span>이벤트 관리</span><span class="pc-chevron"></span>
+          </button>
+          <div class="pc-submenu">
+            <a href="#sec-link" class="pc-submenu-item" id="navApprovalSim">승인 요청 검수</a>
+            <a href="#top" class="pc-submenu-item is-selected">이벤트 등록</a>
+          </div>
+        </div>
+        <a href="#sec-class" class="pc-menu-item">이벤트 Q&amp;A 관리</a>
+        <a href="#sec-ba" class="pc-menu-item">전후사진 관리</a>
+        <a href="#sec-price" class="pc-menu-item">예산·과금 관리</a>
+        <a href="#top" class="pc-menu-item">성과 관리</a>
+        <div class="pc-menu-group">
+          <button type="button" class="pc-menu-item pc-menu-has-sub"><span>상담 관리</span><span class="pc-chevron"></span></button>
+        </div>
+        <div class="pc-menu-group">
+          <button type="button" class="pc-menu-item pc-menu-has-sub"><span>예약 관리</span><span class="pc-chevron"></span></button>
+        </div>
+        <a href="#top" class="pc-menu-item">후기 관리</a>
+        <div class="pc-menu-group">
+          <button type="button" class="pc-menu-item pc-menu-has-sub"><span>부가광고 관리</span><span class="pc-chevron"></span></button>
+        </div>
+        <div class="pc-menu-group">
+          <button type="button" class="pc-menu-item pc-menu-has-sub"><span>앱결제 관리</span><span class="pc-chevron"></span></button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="pc-main">
+      <!-- Sticky Page Sub-Header -->
+      <div class="pc-page-header">
+        <div class="pc-page-header-inner">
+          <div>
+            <div class="pc-breadcrumb">
+              <span>홈</span>
+              <span class="pc-bc-sep">/</span>
+              <span>이벤트 관리</span>
+              <span class="pc-bc-sep">/</span>
+              <span class="pc-bc-current">이벤트 등록</span>
+            </div>
+            <h1 class="pc-page-title">이벤트 등록</h1>
+          </div>
+          <div class="pc-page-actions">
+            <button type="button" class="ant-btn ant-btn-default" id="btnDraftList" style="display:none;">
+              임시저장 불러오기 (<span id="draftCount">0</span>)
+            </button>
+            <button type="button" class="ant-btn ant-btn-default" id="btnSaveDraft">임시저장</button>
+            <button type="button" class="ant-btn ant-btn-primary" id="btnSubmitApproval">이벤트 승인 요청</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draft Banner (appears when drafts exist in localStorage) -->
+      <div class="pc-content-wrap">
+        <div class="pc-draft-banner" id="draftBanner" style="display:none;">
+          <span>임시 저장된 이벤트 <strong id="draftBannerCount">0</strong>건을 불러오시겠어요?</span>
+          <button type="button" class="ant-btn ant-btn-sm ant-btn-default" id="btnOpenDraftModal">불러오기</button>
+        </div>
+
+        <form id="eventForm" class="pc-form" novalidate>
+          <!-- Card 1: 이벤트 연결 -->
+          <section class="ant-card" id="sec-link">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">이벤트 연결</h2>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-form-item">
+                <label class="ant-form-label" for="linkedEventSelect">연결할 이벤트</label>
+                <div class="pc-select-wrap">
+                  <select id="linkedEventSelect" class="ant-input ant-select-native">
+                    <option value="">이벤트 검색</option>
+                    <option value="178917">[그 외 국가] Hongdae_Apogee Plus - Men's Beard &amp; Facial Hair Removal</option>
+                    <option value="174619">[한국] 홍대, 볼뉴머X슈링크 유니버스 V라인 볼링크 리프팅</option>
+                    <option value="175102">[한국] 홍대, 내 얼굴에 맞춘 1대1 인모드 리프팅</option>
+                    <option value="176240">[일본] ホンデ オンダリフト フェイスラインケア</option>
+                    <option value="177015">[대만] 美麗花朵診所 宇宙海芙音波拉提 臉部緊緻</option>
+                  </select>
+                </div>
+                <p class="ant-form-help">
+                  같은 시술의 이벤트를 다른 국가의 고객에게 제공하는 경우, 이벤트를 연결할 수 있어요.<br />
+                  이벤트가 연결되면, 추후 고객에게 연결된 이벤트의 후기를 함께 보여줄 수 있어요.<br />
+                  연결할 이벤트의 시술명 태그는 동일해야 해요.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: 이벤트 분류 -->
+          <section class="ant-card" id="sec-class">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">이벤트 분류</h2>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-form-item">
+                <label class="ant-form-label required">대상 국가</label>
+                <div class="ant-radio-group" id="targetCountryGroup">
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="ko" checked /><span>한국 (한국어)</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="ja" /><span>일본 (일본어)</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="th" /><span>태국 (태국어)</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="zh-Hans" /><span>중국 (중국어(간체))</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="zh-Hant" /><span>대만 (중국어(번체))</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetCountry" value="en" /><span>그 외 국가 (영어)</span></label>
+                </div>
+                <div class="pc-country-tip" id="countryDeadlineTip">당일 검수 마감: 평일 16:00 (주말·공휴일 제외)</div>
+              </div>
+
+              <div class="ant-form-item">
+                <label class="ant-form-label required" for="treatmentSearchInput">시술명 태그</label>
+                <div class="pc-tag-picker" id="treatmentTagPicker">
+                  <div class="pc-tag-chips" id="treatmentTagChips"></div>
+                  <input type="text" id="treatmentSearchInput" class="pc-tag-input" placeholder="시술명 검색" autocomplete="off" />
+                  <div class="pc-dropdown-list" id="treatmentDropdown" hidden></div>
+                </div>
+                <p class="ant-form-help">최대 8개까지 선택할 수 있어요. 이벤트와 관련 없는 태그는 통보 없이 삭제될 수 있어요.</p>
+                <div class="pc-inline-feedback" id="fbTreatments"></div>
+              </div>
+
+              <!-- Dynamic Alerts (switches between KR app-payment notices and Foreign language notice) -->
+              <div id="krAlerts">
+                <div class="ant-alert ant-alert-info">
+                  <span class="ant-alert-icon">i</span>
+                  <div>선택한 시술 태그가 시술로 분류될 경우, 앱결제 기능이 기본으로 제공돼요. 단, 다이어트수액/주사, 여드름치료(한약), 다이어트약(한약) 등은 앱결제 기능이 제공되지 않아요.</div>
+                </div>
+                <div class="ant-alert ant-alert-info">
+                  <span class="ant-alert-icon">i</span>
+                  <div>정산은 시술 완료일 기준으로 약 3~5 업무일이 소요될 수 있고 2주 단위로 진행돼요. 정산 내용은 [앱결제 관리 &gt; 정산 내역] 메뉴에서 확인해주세요. 추가 문의사항은 채널톡으로 부탁드려요.</div>
+                </div>
+              </div>
+              <div id="foreignAlert" class="ant-alert ant-alert-info" hidden>
+                <span class="ant-alert-icon">i</span>
+                <div id="foreignAlertText">아래 내용을 모두 일본어로 작성해 주세요.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 3: 이벤트 정보 -->
+          <section class="ant-card" id="sec-info">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">이벤트 정보</h2>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-form-item">
+                <label class="ant-form-label required" for="eventTitle">이벤트 제목</label>
+                <div class="ant-input-affix">
+                  <input type="text" id="eventTitle" class="ant-input" maxlength="100" placeholder="예: 사각턱보톡스 리즈톡스 50유닛, 자연유착 쌍꺼풀" />
+                  <span class="ant-input-count"><span id="eventTitleCount">0</span> / 100</span>
+                </div>
+                <p class="ant-form-help">비용을 입력하지 마세요. &amp; - _ , . 를 제외한 다른 특수문자는 입력하지 마세요.</p>
+                <div class="pc-inline-feedback" id="fbTitle"></div>
+              </div>
+
+              <div class="ant-form-item">
+                <div class="pc-subsection-label">이벤트 기간</div>
+                <div class="pc-period-row">
+                  <div class="pc-period-col">
+                    <label class="ant-form-label required" for="startDate">시작일</label>
+                    <input type="date" id="startDate" class="ant-input pc-date-input" />
+                  </div>
+                  <div class="pc-period-col">
+                    <label class="ant-form-label required">
+                      종료일
+                      <span class="pc-info-icon" data-tooltip="종료일을 설정하면 시작일과 종료일이 노출돼요.">i</span>
+                    </label>
+                    <div class="pc-enddate-controls">
+                      <div class="ant-radio-group">
+                        <label class="ant-radio-label"><input type="radio" name="endDateType" value="none" checked /><span>없음</span></label>
+                        <label class="ant-radio-label"><input type="radio" name="endDateType" value="set" /><span>종료일 설정</span></label>
+                      </div>
+                      <input type="date" id="endDate" class="ant-input pc-date-input" hidden />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ant-form-item">
+                <label class="ant-form-label required">대상 성별</label>
+                <div class="ant-radio-group">
+                  <label class="ant-radio-label"><input type="radio" name="targetGender" value="all" checked /><span>남녀공용</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetGender" value="female" /><span>여성</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="targetGender" value="male" /><span>남성</span></label>
+                </div>
+              </div>
+
+              <div class="ant-form-item">
+                <label class="ant-form-label" for="freeTagInput">자유 태그</label>
+                <div class="pc-tag-picker" id="freeTagPicker">
+                  <div class="pc-tag-chips" id="freeTagChips"></div>
+                  <input type="text" id="freeTagInput" class="pc-tag-input" placeholder="단어를 입력하고 엔터키를 누르면 등록돼요." autocomplete="off" />
+                </div>
+                <p class="ant-form-help">최대 5개까지 입력할 수 있어요. 이벤트와 관련 없는 태그는 통보 없이 삭제될 수 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 4: 이벤트 예약 설정 -->
+          <section class="ant-card" id="sec-booking">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">이벤트 예약 설정</h2>
+            </div>
+            <div class="ant-card-body">
+              <p class="pc-booking-lead">
+                <strong>이벤트가 승인되면 별도의 설정을 하지 않아도 고객이 이 이벤트에 예약할 수 있어요.</strong><br />
+                고객은 병원이 설정해둔 예약 시간 중에서 원하는 날짜와 시간을 고를 수 있어요.
+              </p>
+              <p class="ant-form-help">* 이 이벤트에 따로 예약 설정을 하지 않았다면, 고객에게 병원 운영 시간이 표시되고 접수는 [병원 확인 후 확정] 상태로 진행돼요.</p>
+              <p class="pc-booking-link-row">
+                예약 시간, 인원 수, 예약 확정 방식 변경이 필요하다면 <a href="#sec-booking" class="pc-link" id="linkBookingSchedule">예약 일정 관리</a>에서 해주세요.
+              </p>
+              <button type="button" class="ant-btn ant-btn-default" id="btnBookingInfo">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>예약 일정 관리가 뭐예요?</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Card 5: 가격 정보 -->
+          <section class="ant-card" id="sec-price">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">가격 정보</h2>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-form-item">
+                <label class="ant-form-label required">
+                  VAT
+                  <span class="pc-info-icon" data-tooltip="예시) 치아교정, 스케일링등 미용목적이 아닌 시술만 VAT 비대상 진료 가능">i</span>
+                </label>
+                <div class="ant-radio-group">
+                  <label class="ant-radio-label"><input type="radio" name="vatIncluded" value="included" checked /><span>포함</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="vatIncluded" value="exempt" /><span>비대상</span></label>
+                </div>
+                <p class="ant-form-help">VAT가 부과되는 시술은 VAT가 포함된 가격으로 입력해 주세요.</p>
+              </div>
+
+              <div class="ant-form-item">
+                <label class="ant-form-label required">
+                  마취비
+                  <span class="pc-info-icon" data-tooltip="예시) 가슴성형수술의 경우 포함, 레이저리프팅의 경우 없음">i</span>
+                </label>
+                <div class="ant-radio-group">
+                  <label class="ant-radio-label"><input type="radio" name="anesthesiaFee" value="included" checked /><span>포함</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="anesthesiaFee" value="none" /><span>없음</span></label>
+                </div>
+                <p class="ant-form-help">
+                  옵션 1 기준으로, [없음]은 마취 종류와 무관하게 마취 없이도 시술이 가능한 경우에만 선택해주세요.<br />
+                  마취가 선택사항인 경우에는 [없음]으로 설정한 후 추가 비용을 상세 이미지, 시술 설명 중 한 곳에 적어주세요.<br />
+                  예: 크림마취 선택 시 5,000원 추가
+                </p>
+                <div class="pc-inline-feedback" id="fbAnesthesia"></div>
+              </div>
+
+              <div class="ant-form-item">
+                <label class="ant-form-label required">
+                  사후관리비
+                  <span class="pc-info-icon" data-tooltip="예시) 가슴성형수술의 경우 포함, 레이저리프팅의 경우 없음">i</span>
+                </label>
+                <div class="ant-radio-group">
+                  <label class="ant-radio-label"><input type="radio" name="aftercareFee" value="included" checked /><span>포함</span></label>
+                  <label class="ant-radio-label"><input type="radio" name="aftercareFee" value="none" /><span>없음</span></label>
+                </div>
+                <p class="ant-form-help">옵션 1 기준으로, [없음]은 리터치 또는 사후관리가 포함되지 않은 경우에만 선택해주세요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 6: 옵션 정보 -->
+          <section class="ant-card" id="sec-options">
+            <div class="ant-card-head pc-card-head-flex">
+              <h2 class="ant-card-title">옵션 정보</h2>
+              <div class="pc-head-actions">
+                <button type="button" class="ant-btn ant-btn-default" id="btnReorderOptions" disabled>순서 변경</button>
+                <button type="button" class="ant-btn ant-btn-primary" id="btnOpenOptionModalTop">옵션 추가</button>
+              </div>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-alert ant-alert-info ant-alert-with-action">
+                <span class="ant-alert-icon">i</span>
+                <div class="ant-alert-msg">
+                  시술 속성 정보 등록하고 검색 순위를 높여보세요! 고객이 해당 시술명으로 검색 시 이벤트가 상위에 노출돼요.<br />
+                  옵션에 속한 시술이 여러개라면 [시술 추가] 버튼을 눌러 정보를 등록해 주세요.
+                </div>
+                <button type="button" class="pc-link-btn" id="btnOptionAttrGuide">가이드 보기</button>
+              </div>
+
+              <div id="optionsContainer" class="pc-options-list"></div>
+
+              <div class="pc-options-footer">
+                <button type="button" class="ant-btn ant-btn-primary" id="btnOpenOptionModalBottom">옵션 추가</button>
+                <button type="button" class="ant-btn ant-btn-default" id="btnAddSingleOption">옵션 개별 추가</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 7: 이벤트 이미지 (Real File Upload + Drag & Drop + Preview) -->
+          <section class="ant-card" id="sec-images">
+            <div class="ant-card-head pc-card-head-flex">
+              <h2 class="ant-card-title">이벤트 이미지</h2>
+              <button type="button" class="ant-btn ant-btn-sm ant-btn-default" id="btnOpenImagePreview">업로드 이미지 전체 미리보기</button>
+            </div>
+            <div class="ant-card-body">
+              <!-- 대표 이미지 -->
+              <div class="ant-form-item">
+                <label class="ant-form-label required">대표 이미지</label>
+                <div class="pc-upload-row">
+                  <div class="pc-upload-slot" id="thumbUploadSlot" data-dropzone="thumbnail">
+                    <input type="file" id="thumbFileInput" accept="image/*" hidden />
+                    <div class="pc-upload-empty" id="thumbEmpty">
+                      <span class="pc-plus">+</span>
+                      <span>이미지 추가</span>
+                    </div>
+                    <div class="pc-upload-preview" id="thumbPreview" hidden>
+                      <img id="thumbImg" alt="대표 이미지 미리보기" />
+                      <div class="pc-upload-overlay">
+                        <button type="button" class="pc-ov-btn" id="btnThumbZoom">확대</button>
+                        <button type="button" class="pc-ov-btn" id="btnThumbReplace">교체</button>
+                        <button type="button" class="pc-ov-btn danger" id="btnThumbDelete">삭제</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pc-img-meta" id="thumbMeta"></div>
+                </div>
+                <p class="ant-form-help">이벤트를 대표하는 이미지를 등록해 주세요. (1080px x 1080px 권장 · 클릭 또는 드래그앤드롭)</p>
+              </div>
+
+              <!-- 카드 이미지 -->
+              <div class="ant-form-item">
+                <label class="ant-form-label required">카드 이미지</label>
+                <div class="pc-upload-row">
+                  <div class="pc-upload-slot" id="cardUploadSlot" data-dropzone="card">
+                    <input type="file" id="cardFileInput" accept="image/*" hidden />
+                    <div class="pc-upload-empty" id="cardEmpty">
+                      <span class="pc-plus">+</span>
+                      <span>이미지 추가</span>
+                    </div>
+                    <div class="pc-upload-preview" id="cardPreview" hidden>
+                      <img id="cardImg" alt="카드 이미지 미리보기" />
+                      <div class="pc-upload-overlay">
+                        <button type="button" class="pc-ov-btn" id="btnCardZoom">확대</button>
+                        <button type="button" class="pc-ov-btn" id="btnCardReplace">교체</button>
+                        <button type="button" class="pc-ov-btn danger" id="btnCardDelete">삭제</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pc-img-meta" id="cardMeta"></div>
+                </div>
+                <p class="ant-form-help">이벤트 상세 화면 상단에 노출되는 이미지에요. (1080px x 470px 권장 · 클릭 또는 드래그앤드롭)</p>
+              </div>
+
+              <!-- 상세 이미지 (다중 업로드 + 순서 변경) -->
+              <div class="ant-form-item">
+                <label class="ant-form-label">상세 이미지</label>
+                <div class="pc-detail-upload-bar" data-dropzone="detail">
+                  <input type="file" id="detailFileInput" accept="image/*" multiple hidden />
+                  <button type="button" class="ant-btn ant-btn-default" id="btnAddDetailImages">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span>이미지 추가</span>
+                  </button>
+                  <span class="pc-drop-hint">여러 장을 한 번에 선택하거나 이 영역으로 드래그하세요.</span>
+                </div>
+                <p class="ant-form-help">한 이미지당 최대 1080 x 16000px · 5MB 이내로 업로드할 수 있어요. 긴 이미지인 경우 여러 장으로 나눠서 올려주세요.</p>
+                <div id="detailImagesList" class="pc-detail-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 8: 이벤트 상세 정보 (5 Collapsible Panels) -->
+          <section class="ant-card" id="sec-detail">
+            <div class="ant-card-head">
+              <h2 class="ant-card-title">이벤트 상세 정보</h2>
+            </div>
+            <div class="ant-card-body">
+              <div class="ant-collapse">
+                <!-- 1. 시술 설명 -->
+                <div class="ant-collapse-item" data-collapse="desc">
+                  <button type="button" class="ant-collapse-header" aria-expanded="false">
+                    <span class="ant-collapse-arrow"></span>
+                    <span>시술 설명</span>
+                  </button>
+                  <div class="ant-collapse-content" hidden>
+                    <div class="ant-form-item">
+                      <label class="ant-form-label" for="procedureDesc">시술 설명</label>
+                      <textarea id="procedureDesc" class="ant-textarea" rows="6" maxlength="1500" placeholder="시술에 대해 자세하게 알려주세요.
+- 시술의 원리
+- 시술의 효과
+- 정품, 정량 안내
+
+병원만의 특별한 장점도 알려주세요.
+- 1인실
+- 원장님 상담"></textarea>
+                      <div class="pc-textarea-foot">
+                        <span class="pc-inline-feedback" id="fbDesc"></span>
+                        <span class="ant-input-count"><span id="descCount">0</span> / 1500</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. 이런 분께 추천 -->
+                <div class="ant-collapse-item" data-collapse="recommend">
+                  <button type="button" class="ant-collapse-header" aria-expanded="false">
+                    <span class="ant-collapse-arrow"></span>
+                    <span>이런 분께 추천</span>
+                  </button>
+                  <div class="ant-collapse-content" hidden>
+                    <div id="recommendList" class="pc-numbered-list"></div>
+                    <button type="button" class="ant-btn ant-btn-default ant-btn-sm" id="btnAddRecommend">항목 추가</button>
+                  </div>
+                </div>
+
+                <!-- 3. 시술 과정 -->
+                <div class="ant-collapse-item" data-collapse="process">
+                  <button type="button" class="ant-collapse-header" aria-expanded="false">
+                    <span class="ant-collapse-arrow"></span>
+                    <span>시술 과정</span>
+                  </button>
+                  <div class="ant-collapse-content" hidden>
+                    <div class="ant-form-item pc-inline-num-row">
+                      <label class="ant-form-label" for="totalMinutes">총 소요시간</label>
+                      <div class="ant-input-group">
+                        <input type="number" id="totalMinutes" class="ant-input" min="0" placeholder="숫자 입력" />
+                        <span class="ant-input-addon">분</span>
+                      </div>
+                    </div>
+                    <div id="processList" class="pc-numbered-list"></div>
+                    <button type="button" class="ant-btn ant-btn-default ant-btn-sm" id="btnAddProcess">과정 추가</button>
+                  </div>
+                </div>
+
+                <!-- 4. 다운타임 -->
+                <div class="ant-collapse-item" data-collapse="downtime">
+                  <button type="button" class="ant-collapse-header" aria-expanded="false">
+                    <span class="ant-collapse-arrow"></span>
+                    <span>다운타임</span>
+                  </button>
+                  <div class="ant-collapse-content" hidden>
+                    <div class="ant-form-item pc-inline-num-row">
+                      <label class="ant-form-label" for="downtimeDays">다운타임</label>
+                      <div class="ant-input-group">
+                        <input type="number" id="downtimeDays" class="ant-input" min="0" placeholder="숫자를 입력해 주세요." />
+                        <span class="ant-input-addon">일</span>
+                      </div>
+                    </div>
+                    <p class="ant-form-help">다운타임은 시술이나 수술 후의 휴식기, 즉 사회활동이나 일상생활에 지장을 받을 수 있는 기간을 의미합니다. 다운타임 없다면 '0'을 입력해주세요.</p>
+                  </div>
+                </div>
+
+                <!-- 5. 부작용 안내 (Expanded by default!) -->
+                <div class="ant-collapse-item is-open" data-collapse="sideEffects">
+                  <button type="button" class="ant-collapse-header" aria-expanded="true">
+                    <span class="ant-collapse-arrow"></span>
+                    <span>부작용 안내</span>
+                  </button>
+                  <div class="ant-collapse-content">
+                    <div class="ant-form-item">
+                      <div class="pc-label-row">
+                        <label class="ant-form-label required" for="sideEffects">부작용 안내</label>
+                        <button type="button" class="pc-link-btn" id="btnFillSideEffectTemplate">선택 국가 표준 문구 넣기</button>
+                      </div>
+                      <textarea id="sideEffects" class="ant-textarea" rows="4" maxlength="300" placeholder="수술/시술에 따라 전형적으로 발생이 예상되는 후유증 또는 부작용을 알려주세요.
+- 예: 수술/시술 후 일반적으로 발생할 수 있는 출혈, 감염, 염증 등 부작용들은 개인에 따라 차이가 있을 수도 있으므로 주의해 주세요.
+- 예: 일시적으로 색소 침착이나 내출혈, 작열감, 반흔이 발생할 수 있습니다."></textarea>
+                      <div class="pc-textarea-foot">
+                        <span class="pc-inline-feedback" id="fbSideEffects"></span>
+                        <span class="ant-input-count"><span id="sideEffectsCount">0</span> / 300</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 9: 전후사진 연결 -->
+          <section class="ant-card" id="sec-ba">
+            <div class="ant-card-head pc-card-head-flex">
+              <h2 class="ant-card-title">전후사진 연결</h2>
+              <div class="pc-head-actions">
+                <span class="pc-muted-note">
+                  <span class="pc-info-icon">!</span>
+                  이벤트 승인 이후 수정 가능
+                </span>
+                <button type="button" class="ant-btn ant-btn-default" disabled>연결 수정하기</button>
+              </div>
+            </div>
+            <div class="ant-card-body">
+              <div class="pc-ba-grid">
+                <div class="pc-ba-card is-active">
+                  <span class="pc-ribbon">현재 설정</span>
+                  <div class="pc-ba-title">자동 연결</div>
+                  <div class="pc-ba-desc">30개까지 자동으로 연결돼 노출돼요</div>
+                </div>
+                <div class="pc-ba-card">
+                  <div class="pc-ba-title">수동 연결</div>
+                  <div class="pc-ba-desc">직접 연결하고 노출 순서를 조정할 수 있어요</div>
+                </div>
+              </div>
+              <ul class="pc-bullet-list">
+                <li>연결 대상은 시술명 태그가 같은 전후사진이에요.</li>
+                <li>기본 설정은 자동 연결이에요. 원하는 전후사진을 직접 연결하려면 이벤트 승인 이후 [연결 수정하기]에서 바꿀 수 있어요.</li>
+                <li>연결을 수정한 경우 별도로 승인 요청하지 않아도 반영돼요.</li>
+              </ul>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: 옵션 추가 (조합 생성 모달 - matches real Partner Center) -->
+  <div class="ant-modal-mask" id="optionAddModal" hidden>
+    <div class="ant-modal">
+      <div class="ant-modal-header">
+        <h3>옵션 추가</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="optionAddModal">&times;</button>
+      </div>
+      <div class="ant-modal-body">
+        <p class="pc-modal-desc">
+          시술과 속성을 고르면 고른 값의 조합으로 옵션이 만들어져요.<br />
+          시술 없이 옵션을 만들려면 옵션 목록에서 [옵션 개별 추가]로 만들어주세요.<br />
+          여러 시술을 한 옵션에 넣으려면, 옵션을 추가한 뒤 해당 옵션에서 [시술 추가]로 추가할 수 있어요.
+        </p>
+        <div class="ant-form-item">
+          <label class="ant-form-label required" for="modalTreatmentSelect">시술명</label>
+          <select id="modalTreatmentSelect" class="ant-input ant-select-native"></select>
+          <p class="ant-form-help">이벤트에 등록한 시술만 선택할 수 있어요. 다른 시술을 선택하고 싶다면 이벤트 시술명 태그에서 추가해 주세요.</p>
+        </div>
+        <div class="pc-combo-grid">
+          <div class="ant-form-item">
+            <label class="ant-form-label" for="modalBrandInput">장비/브랜드 (쉼표로 복수 입력)</label>
+            <input type="text" id="modalBrandInput" class="ant-input" placeholder="예: 코어톡스, 리즈톡스" />
+          </div>
+          <div class="ant-form-item">
+            <label class="ant-form-label" for="modalVolumeInput">용량/샷/횟수 (쉼표로 복수 입력)</label>
+            <input type="text" id="modalVolumeInput" class="ant-input" placeholder="예: 50유닛 1회, 100유닛 1회" />
+          </div>
+        </div>
+        <div class="pc-combo-preview" id="modalComboPreview">시술명 태그를 먼저 선택한 뒤 속성을 입력하면 생성될 옵션 조합이 여기에 표시돼요.</div>
+      </div>
+      <div class="ant-modal-footer">
+        <button type="button" class="ant-btn ant-btn-default" data-close-modal="optionAddModal">취소</button>
+        <button type="button" class="ant-btn ant-btn-primary" id="btnConfirmAddComboOptions">옵션 추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: 승인 요청 / 무반려 AI 검수 시뮬레이터 (/inspect 스타일) -->
+  <div class="ant-modal-mask" id="inspectModal" hidden>
+    <div class="ant-modal ant-modal-lg">
+      <div class="ant-modal-header">
+        <h3>이벤트 검수 결과 (실전 무반려 시뮬레이터)</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="inspectModal">&times;</button>
+      </div>
+      <div class="ant-modal-body">
+        <div class="pc-inspect-banner" id="inspectSummaryBanner"></div>
+        <div class="pc-inspect-tabs" id="inspectTabs">
+          <button type="button" class="pc-inspect-tab is-active" data-tab="all">종합 <span class="pc-tab-cnt" id="cntAll">0</span></button>
+          <button type="button" class="pc-inspect-tab" data-tab="thumb">대표 이미지 <span class="pc-tab-cnt" id="cntThumb">0</span></button>
+          <button type="button" class="pc-inspect-tab" data-tab="card">카드 이미지 <span class="pc-tab-cnt" id="cntCard">0</span></button>
+          <button type="button" class="pc-inspect-tab" data-tab="detail">상세 이미지 <span class="pc-tab-cnt" id="cntDetail">0</span></button>
+          <button type="button" class="pc-inspect-tab" data-tab="preview">앱 화면 미리보기</button>
+        </div>
+        <div id="inspectTabBody" class="pc-inspect-body"></div>
+      </div>
+      <div class="ant-modal-footer">
+        <button type="button" class="ant-btn ant-btn-default" id="btnExportJson">JSON 내보내기</button>
+        <button type="button" class="ant-btn ant-btn-primary" data-close-modal="inspectModal">확인 후 수정하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: 임시저장 목록 -->
+  <div class="ant-modal-mask" id="draftModal" hidden>
+    <div class="ant-modal">
+      <div class="ant-modal-header">
+        <h3>임시 저장된 이벤트 불러오기</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="draftModal">&times;</button>
+      </div>
+      <div class="ant-modal-body">
+        <p class="pc-modal-desc">브라우저 로컬 저장소에 보관됩니다. 삭제한 임시저장 항목은 복원할 수 없어요.</p>
+        <div id="draftListBody" class="pc-draft-list"></div>
+      </div>
+      <div class="ant-modal-footer">
+        <button type="button" class="ant-btn ant-btn-default" data-close-modal="draftModal">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: 이용가이드 / 무반려 체크리스트 -->
+  <div class="ant-modal-mask" id="guideModal" hidden>
+    <div class="ant-modal ant-modal-lg">
+      <div class="ant-modal-header">
+        <h3>강남언니 무반려 등록 체크리스트 (최근 100건 반려 기반)</h3>
+        <button type="button" class="ant-modal-close" data-close-modal="guideModal">&times;</button>
+      </div>
+      <div class="ant-modal-body pc-guide-body">
+        <div class="pc-guide-grid">
+          <div class="pc-guide-box">
+            <h4>1. 허용 특수문자 (최다 반려 21.6%)</h4>
+            <p><strong>제목:</strong> <code>&amp; - _ , . ®</code> 만 허용</p>
+            <p><strong>옵션명·시술설명:</strong> <code>&amp; - _ , . + ( ) ®</code> 만 허용</p>
+            <p class="pc-warn-text">금지: <code>—</code> <code>–</code> <code>:</code> <code>|</code> <code>/</code> <code>?</code> <code>!</code> <code>[ ]</code> <code>·</code> <code>™</code> <code>**</code> (<code>1:1</code> → <code>1대1</code> / <code>1-on-1</code>)</p>
+          </div>
+          <div class="pc-guide-box">
+            <h4>2. 가격·할인·마취비·첫방문</h4>
+            <p>전 국가 원화(KRW), <strong>할인율 49% 이하</strong>, VAT 포함 필수.</p>
+            <p>옵션/설명에 마취크림·냉각마취 포함 시 <strong>마취비 포함</strong> 체크.</p>
+            <p>첫방문 옵션: <strong>체크박스 + 이미지/설명 조건 문구</strong> 2중 필수.</p>
+          </div>
+          <div class="pc-guide-box">
+            <h4>3. 의료법 금지어 &amp; 운영불가 품목</h4>
+            <p>금지: <code>솔루션/Solutions/ソリューション</code>, <code>무통/無痛/无痛</code>, <code>Fully</code>, <code>특별</code>, <code>Flash Sale</code>, <code>Expert</code>, <code>ครบวงจร</code>, <code>贈</code>, <code>提供</code></p>
+            <p>도포용 화장품(NCTF135/엑소힐러) + 포텐자 등 침습 병행 불가, 의약품(연고) 옵션 등록 불가, 명품 브랜드(<code>Chanel</code>/<code>香奈兒針</code>) 불가.</p>
+          </div>
+          <div class="pc-guide-box">
+            <h4>4. 국가별 마감 &amp; 표준 표기</h4>
+            <p><strong>태국 14:00</strong> / 한국·일본·중국·대만·영어 <strong>16:00</strong></p>
+            <p>슈링크유니버스(<code>슈링크</code> 단독 불가 / 대만 <code>宇宙海芙音波</code>), 스컬트라 간체 <code>舒颜萃</code>, 블랙필 번체 <code>黑醋煥膚</code>, 대만 간체 혼용(<code>細致</code>→<code>細緻</code>) 및 외국어 약도 한글 금지.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ant-modal-footer">
+        <button type="button" class="ant-btn ant-btn-primary" data-close-modal="guideModal">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox for full-size uploaded image zoom -->
+  <div class="pc-lightbox" id="imageLightbox" hidden>
+    <div class="pc-lightbox-inner">
+      <div class="pc-lightbox-bar">
+        <span id="lightboxTitle">이미지 미리보기</span>
+        <button type="button" class="pc-ov-btn" id="btnCloseLightbox">닫기</button>
+      </div>
+      <div class="pc-lightbox-stage">
+        <img id="lightboxImg" alt="확대 이미지" />
+      </div>
+    </div>
+  </div>
+
+  <div class="pc-toast" id="pcToast" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
