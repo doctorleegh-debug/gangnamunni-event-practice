@@ -69,6 +69,10 @@ window.PRACTICE_DATA = {
     { kr: "리쥬란HBPLUS", en: "Rejuran HB PLUS", jp: "リジュランHBPLUS", tw: "麗珠蘭紅盒HB", cn: "丽珠兰红盒HB", th: "Rejuran HB Plus" },
     { kr: "스컬트라", en: "Sculptra", jp: "スカルプトラ", tw: "舒顏萃Sculptra", cn: "舒颜萃", th: "Sculptra" },
     { kr: "사각턱보톡스", en: "Masseter Botox", jp: "エラボトックス", tw: "咀嚼肌肉毒", cn: "瘦脸针肉毒素", th: "โบท็อกซ์กราม" },
+    { kr: "이마주름보톡스", en: "Forehead Botox", jp: "額のしわボトックス", tw: "額頭除皺肉毒", cn: "抬头纹肉毒", th: "โบท็อกซ์หน้าผาก" },
+    { kr: "눈가주름보톡스", en: "Crow's Feet Botox", jp: "目尻ボトックス", tw: "眼周除皺肉毒", cn: "鱼尾纹肉毒", th: "โบท็อกซ์หางตา" },
+    { kr: "미간보톡스", en: "Glabella Botox", jp: "眉間ボトックス", tw: "眉間除皺肉毒", cn: "眉间纹肉毒", th: "โบท็อกซ์หว่างคิ้ว" },
+    { kr: "콧등보톡스", en: "Nose Botox", jp: "鼻背部ボトックス", tw: "鼻背除皺肉毒", cn: "鼻背纹肉毒", th: "โบท็อกซ์สันจมูก" },
     { kr: "스킨보톡스", en: "Micro Botox", jp: "スキンボトックス", tw: "皮膚肉毒", cn: "皮肤肉毒", th: "สกินโบท็อกซ์" },
     { kr: "침샘보톡스", en: "Salivary Gland Botox", jp: "唾液腺ボトックス", tw: "唾液腺肉毒", cn: "唾液腺肉毒", th: "โบท็อกซ์ต่อมน้ำลาย" },
     { kr: "턱끝보톡스", en: "Chin Botox", jp: "顎先ボトックス", tw: "核桃紋肉毒", cn: "下巴肉毒", th: "โบท็อกซ์คาง" },
@@ -148,5 +152,72 @@ window.PRACTICE_DATA = {
     processes: ["1대1 원장님 상담", "클렌징 및 크림마취", "볼뉴머 및 슈링크 유니버스 시술", "진정 마무리 관리"],
     downtimeDays: "0",
     sideEffects: "시술 후 개인에 따라 일시적인 붓기, 멍, 붉어짐, 열감, 염증 등 부작용이 발생할 수 있으므로 주의해 주세요."
+  },
+
+  // #01 2주년 B 디자인 실전 워밍업 등록 프리셋 (무반려 정제 완료본)
+  event01_2nd_b: {
+    targetCountry: "ko",
+    linkedEvent: "",
+    treatments: ["이마주름보톡스", "눈가주름보톡스", "미간보톡스", "콧등보톡스"],
+    title: "홍대, 해피블라썸데이_2주년 기념 할인 이벤트 1대1 CUSTOM BTX 뷰티블라썸 동안 주름보톡스 특가",
+    startDate: "2027-01-01",
+    endDateType: "set",
+    endDate: "2027-02-28",
+    gender: "all",
+    freeTags: ["합정", "홍대", "마포", "신촌", "공덕"],
+    vat: "included",
+    anesthesia: "included",
+    aftercare: "none",
+    options: [
+      {
+        name: "저통증 쿨링마취 케어 (국산) 주름보톡스 1부위 (이마,미간,눈가,눈썹산,눈밑,콧등,콧잔등,자갈턱 1택)",
+        originalPrice: "32900",
+        salePrice: "29700",
+        firstVisit: false,
+        procedures: [{ treatment: "이마주름보톡스", brand: "국산 보톡스", volume: "1부위", count: "1회" }]
+      },
+      {
+        name: "저통증 쿨링마취 케어 (국산) 주름보톡스 3부위 (이마,미간,눈가,눈썹산,눈밑,콧등,콧잔등,자갈턱 3택)",
+        originalPrice: "74900",
+        salePrice: "67500",
+        firstVisit: false,
+        procedures: [{ treatment: "이마주름보톡스", brand: "국산 보톡스", volume: "3부위", count: "1회" }]
+      },
+      {
+        name: "저통증 쿨링마취 케어 (코어톡스) 내성 적은 주름 보톡스 1부위 (이마,미간,눈가,눈썹산,눈밑,콧등,콧잔등,자갈턱 1택)",
+        originalPrice: "42900",
+        salePrice: "38700",
+        firstVisit: false,
+        procedures: [{ treatment: "이마주름보톡스", brand: "코어톡스", volume: "1부위", count: "1회" }]
+      },
+      {
+        name: "저통증 쿨링마취 케어 (코어톡스) 내성 적은 주름 보톡스 3부위 (이마,미간,눈가,눈썹산,눈밑,콧등,콧잔등,자갈턱 3택)",
+        originalPrice: "96800",
+        salePrice: "87200",
+        firstVisit: false,
+        procedures: [{ treatment: "이마주름보톡스", brand: "코어톡스", volume: "3부위", count: "1회" }]
+      }
+    ],
+    desc: "1대1 CUSTOM BTX\n가격 부담은 낮추고, 시술의 디테일은 높이고\n원장님의 꼼꼼한 시술 전 진료부터\n개인별 근육 움직임과 얼굴 균형을 고려한 1대1 맞춤 보톡스\n나노니들 + 아이스쿨러 냉각마취 케어로\n통증 부담까지 세심하게\n\nAFTER CARE - 시술 이후의 시간까지 편안하게\n고객님이 병원을 나서는 순간에도 안심하실 수 있도록\n귀가 후 회복 가이드부터 경과 중 생기는 작은 궁금증까지,\n고객님의 안정적인 일상 복귀를 위해 뷰티블라썸이 세심하게 안내해 드립니다.",
+    recommends: [
+      "표정 주름이 신경 쓰이시는 분",
+      "특정 부위의 주름을 개선하고 싶으신 분",
+      "깊은 주름을 미리 예방하고 싶으신 분",
+      "자연스럽게 어려 보이는 인상을 원하시는 분",
+      "짧은 시술로 간편하게 관리하고 싶으신 분"
+    ],
+    totalMinutes: "15",
+    processes: ["1대1 원장님 맞춤 진료", "아이스쿨러 냉각마취", "나노니들 주름보톡스 시술", "귀가 후 회복 가이드 안내"],
+    downtimeDays: "0",
+    sideEffects: "시술 후 발생할 수 있는 붓기, 멍, 붉어짐, 열감 등 효과 및 부작용은 개인에 따라 차이가 있을 수 있으므로 주의해 주세요.",
+    assetUrls: {
+      thumbnail: { url: "./assets/event01-2nd-b/event01_2ND_thumb_1080x1080.png", name: "event01_2ND_thumb_1080x1080.png" },
+      card: { url: "./assets/event01-2nd-b/event01_2ND_card_1080x470.png", name: "event01_2ND_card_1080x470.png" },
+      details: [
+        { url: "./assets/event01-2nd-b/event01_2ND_part1of3_1080x5230.png", name: "event01_2ND_part1of3_1080x5230.png" },
+        { url: "./assets/event01-2nd-b/event01_2ND_part2of3_1080x5840.png", name: "event01_2ND_part2of3_1080x5840.png" },
+        { url: "./assets/event01-2nd-b/event01_2ND_part3of3_1080x4040.png", name: "event01_2ND_part3of3_1080x4040.png" }
+      ]
+    }
   }
 };

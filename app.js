@@ -1052,6 +1052,55 @@
     refreshLiveValidation();
   }
 
+  async function loadAssetImage(url, name) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`이미지 로드 실패: ${name}`);
+    const blob = await res.blob();
+    const objUrl = URL.createObjectURL(blob);
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        resolve({
+          id: "asset_" + Math.random().toString(36).slice(2, 8),
+          name,
+          size: blob.size,
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+          dataUrl: objUrl
+        });
+      };
+      img.onerror = () => reject(new Error(`이미지 디코딩 실패: ${name}`));
+      img.src = objUrl;
+    });
+  }
+
+  async function loadEvent01Preset() {
+    const p = JSON.parse(JSON.stringify(DATA.event01_2nd_b));
+    const assets = p.assetUrls;
+    delete p.assetUrls;
+    Object.assign(state, {
+      ...p,
+      hasAttemptedSubmit: false,
+      reorderMode: false,
+      options: p.options.map((o) => ({ id: "opt_" + Math.random().toString(36).slice(2, 8), ...o })),
+      images: { thumbnail: null, card: null, details: [] }
+    });
+    syncFormFromState();
+    showToast("#01 2주년 B 실제 이미지를 불러오는 중...");
+    try {
+      const [thumb, card, ...details] = await Promise.all([
+        loadAssetImage(assets.thumbnail.url, assets.thumbnail.name),
+        loadAssetImage(assets.card.url, assets.card.name),
+        ...assets.details.map((d) => loadAssetImage(d.url, d.name))
+      ]);
+      state.images = { thumbnail: thumb, card, details };
+      renderAllImages();
+      showToast("#01 2주년 B 등록본(실제 이미지 5장 포함)이 로드되었습니다.");
+    } catch (err) {
+      showToast(err.message || "프리셋 이미지 로드 중 오류가 발생했습니다.");
+    }
+  }
+
   function loadSampleData() {
     const s = JSON.parse(JSON.stringify(DATA.sampleEvent));
     Object.assign(state, {
@@ -1201,6 +1250,7 @@
     });
 
     // Header actions
+    $("#btnLoadEvent01").addEventListener("click", loadEvent01Preset);
     $("#btnLoadSample").addEventListener("click", loadSampleData);
     $("#btnResetForm").addEventListener("click", resetForm);
     $("#btnOpenGuide").addEventListener("click", () => ($("#guideModal").hidden = false));
@@ -1688,4 +1738,9 @@
   bindEvents();
   syncFormFromState();
   updateDraftIndicators();
+
+  const urlPreset = new URLSearchParams(window.location.search).get("preset");
+  if (urlPreset === "event01-2nd-b") {
+    loadEvent01Preset();
+  }
 })();
